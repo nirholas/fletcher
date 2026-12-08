@@ -101,7 +101,7 @@ for (const path of ["package.json", "packages/sdk/package.json", "apps/web/packa
 
 for (const file of markdownFiles(root)) {
   const text = readFileSync(file, "utf8");
-  for (const match of text.matchAll(/pnpm --filter (\S+) (\S+)/g)) {
+  for (const match of text.matchAll(/pnpm --filter (\S+) ([\w:-]+)/g)) {
     const [, pkg, script] = match;
     const scripts = manifests.get(pkg);
     if (!scripts) {

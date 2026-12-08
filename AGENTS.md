@@ -24,6 +24,7 @@ Turbos and floors for tokenized stocks on Robinhood Chain
 ## Setup
 
 ```bash
+git submodule update --init --recursive   # Solidity dependencies in contracts/lib
 pnpm install
 ```
 

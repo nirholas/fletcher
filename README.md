@@ -158,6 +158,7 @@ the pool after settlement is principal destroyed on a book nobody will trade aga
 ## Quick start
 
 ```bash
+git submodule update --init --recursive   # contracts/lib: forge-std, solady, v4-core, solmate
 pnpm install
 pnpm test                              # everything: 161 tests across contracts, SDK, web and keeper
 pnpm dev                               # the interface, on :5273
