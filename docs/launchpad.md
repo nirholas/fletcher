@@ -11,8 +11,7 @@ centrally ends up defending strikes the market did not want, and paying market m
 Every option venue has this problem and solves it with designated market makers and listing
 committees.
 
-`FletcherLaunchpad` solves it the way launchpads do: **whoever seeds the book keeps the fees on it,
-forever.** Seeding a real book becomes the profitable move, and listing a strike nobody trades wastes
+`FletcherLaunchpad` solves it the way launchpads do: **whoever seeds the book keeps the fees on it.** Seeding a real book becomes the profitable move, and listing a strike nobody trades wastes
 the launcher's own stock. The market picks which split points survive.
 
 ## One transaction
@@ -115,7 +114,7 @@ rejected with `OpeningPriceOutOfBand`.
 | `StockHalted` | the equity, or the whole registry, is halted |
 | `SeriesExists` | those exact terms already exist; two copies would fragment the liquidity this shape exists to concentrate |
 | `BadMaturity` | in the past, or a tenor beyond 90 days |
-| `BadStrike` | outside 10%–99% of the reference close |
+| `BadStrike` | outside 10% to 98% of the reference close |
 | `ZeroAmount` | an empty series is a listing, and this protocol does not do listings |
 
 Note what is **not** on that list: nothing about who the caller is. There is no allowlist, no

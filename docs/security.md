@@ -170,5 +170,5 @@ property is one line and fuzz already covers the full range.
 
 ## Reporting
 
-Open an issue at [github.com/nirholas/fletcher](https://github.com/nirholas/fletcher). There is no
+Report privately at [github.com/nirholas/fletcher/security/advisories/new](https://github.com/nirholas/fletcher/security/advisories/new) (see `SECURITY.md`). There is no
 bug bounty, and with nothing deployed there are no funds at risk.
