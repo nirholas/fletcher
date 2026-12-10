@@ -1,12 +1,13 @@
 # fletcher
 
-> Turbos and floors for tokenized stocks on Robinhood Chain
+> Fletcher is a set of Solidity contracts, TypeScript SDK, web app and keeper for Robinhood Chain that split one tokenized stock into two dated ERC-20s, FLOOR and TURBO, with no liquidation engine. Not deployed, no external audit, proprietary licence.
 
 fletcher is an open-source repository by nirholas, part of the three.ws ecosystem.
 
 ## Docs
 
 - [README](https://github.com/nirholas/fletcher/blob/HEAD/README.md): install, usage and reference
+- [FAQ](https://github.com/nirholas/fletcher/blob/HEAD/README.md#faq)
 - [Why this shape](https://github.com/nirholas/fletcher/blob/HEAD/README.md#why-this-shape)
 - [Why there is no liquidation engine](https://github.com/nirholas/fletcher/blob/HEAD/README.md#why-there-is-no-liquidation-engine)
 - [Why it never settles against a pool](https://github.com/nirholas/fletcher/blob/HEAD/README.md#why-it-never-settles-against-a-pool)

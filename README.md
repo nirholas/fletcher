@@ -5,7 +5,9 @@
 <!-- /three.ws:badges -->
 
 
-**Turbos and floors for tokenized stocks, on Robinhood Chain.**
+Fletcher is a set of Solidity contracts for Robinhood Chain, with a TypeScript SDK, a web interface and a keeper, that splits one tokenized stock into two dated ERC-20s: FLOOR, which has the first claim on the share up to a split point, and TURBO, which takes everything above it. The two together are always exactly the share, so there is nothing to liquidate.
+
+**Status:** not deployed to mainnet, no external audit, and the source is proprietary (all rights reserved, see [License](#license)). Foundry, Solidity 0.8.26, 92 contract tests.
 
 Deposit one tokenized share. The contract mints two ERC-20s against it:
 
@@ -14,11 +16,11 @@ Deposit one tokenized share. The contract mints two ERC-20s against it:
 
 The two together are always exactly the share, so the vault is fully collateralised at every
 possible settlement price. There is no liquidation engine, no margin call, no protocol balance
-sheet and no bad debt. Merge both halves back into the stock, free, any time.
+sheet and no bad debt. Merge both halves back into the stock, free, any time before settlement.
 
 ```
 mint    R stock in         →  R FLOOR + R TURBO out
-merge   R FLOOR + R TURBO  →  R stock out            free, any time
+merge   R FLOOR + R TURBO  →  R stock out            free, any time before settlement
 settle  once, at maturity, against the official close print
 redeem  each leg claims its share of the same vault
 ```
@@ -124,7 +126,7 @@ transaction. `FletcherLaunchpad` goes further and leaves two live markets behind
 - **Liquidity is locked for the life of the series.** `collectFees` runs `modifyLiquidity` at zero,
   which returns fees and cannot touch principal, and the only other call site that passes a delta is
   `withdrawPrincipal`, which reverts until 30 days past maturity.
-- **The launcher earns the swap fees on both legs, forever.** Seeding a real book is the profitable
+- **The launcher earns the swap fees on both legs.** Anyone may call `collectFees`, which pays the recorded launcher, and the fees still in the position come out with the principal at withdrawal. Seeding a real book is the profitable
   move, and listing a strike nobody trades wastes the launcher's own stock. The market picks which
   split points survive.
 
@@ -236,6 +238,44 @@ Fletcher is the fourth protocol in a series built on Robinhood Chain's tokenized
 - [Quiver](https://github.com/nirholas/quiver) intent-based swap aggregation
 - [Sherwood](https://github.com/nirholas/sherwood) halt-aware lending, and the oracle Fletcher settles against
 - [TECHDOLLAR](https://github.com/nirholas/techdollar) a CDP against tokenized equities
+
+## FAQ
+
+### What is Fletcher?
+
+A protocol for Robinhood Chain that takes one tokenized equity and issues two ERC-20s against it for a chosen maturity: FLOOR and TURBO. FLOOR is paid first, up to the split point (the strike). TURBO is paid everything above it. Series creation is permissionless.
+
+### Why is there no liquidation?
+
+At settlement with close `P` and split point `K`, FLOOR is owed `min(P, K) / P` of each unit of stock and TURBO the rest, so the two always add up to exactly the stock in the vault. TURBO's leverage comes from the split point sitting just under the share price, not from borrowing. The contracts hold no owner, no upgrade path and no pause switch.
+
+### Can I get my stock back before maturity?
+
+Yes. `merge` burns equal amounts of FLOOR and TURBO and returns the stock, with no fee, for as long as the series has not settled. After settlement each leg is redeemed separately with `redeem`.
+
+### What is the settlement price, and who settles?
+
+An official close, taken from Sherwood's reporter-quorum oracle through `SherwoodSettlementSource`, which freezes it into one write-once close per trading day. Nothing settles against a pool price. `settle()` can be called by anyone once the series has matured and that close exists. The keeper app only automates the call.
+
+### What happens on a dividend or a split?
+
+A small rise in the stock's `uiMultiplier` is read as a distribution and leaves the split point alone, which hands the accrual to FLOOR. A clean ratio of 20% or more is read as a split and divides the split point by the ratio. Anything else freezes the series into merge-only, so holders can still recombine the two legs and take the stock.
+
+### What if the stock is halted?
+
+Minting and merging both move the stock, so they revert while its `transfer` is paused. `settle()` is deliberately not gated on a halt because it moves no stock, but `redeem` will revert until transfers resume.
+
+### What limits does a series have?
+
+At most 90 days to maturity, and a split point between 10% and 98% of the reference price, which caps TURBO at 50x leverage. `FletcherFactory.createSeries` also requires the equity to pass the `DepthGate` check on its Uniswap v3 liquidity.
+
+### Is it deployed, audited or open source?
+
+None of the three. It is not deployed to mainnet (the oracle it settles against is not deployed either), `docs/security.md` records that there has been no external audit, and the licence is proprietary with all rights reserved.
+
+### How do I run the tests?
+
+`git submodule update --init --recursive`, then `forge test --root contracts` (81 tests pass, 11 fork tests skip without `RHC_RPC_URL`) or `pnpm test` for the contracts, SDK, web and keeper together.
 
 ## License
 
