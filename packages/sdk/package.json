@@ -18,7 +18,7 @@
     "lint": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "viem": "^2.58.10"
+    "viem": "^2.58.13"
   },
   "devDependencies": {
     "typescript": "^7.0.2",
