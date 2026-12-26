@@ -12,12 +12,12 @@
   },
   "dependencies": {
     "@fletcher/sdk": "workspace:*",
-    "viem": "^2.58.13"
+    "viem": "^2.58.15"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
     "tsx": "^4.23.16",
-    "typescript": "^7.0.2",
+    "typescript": "^7.1.2",
     "vitest": "^5.1.2"
   }
 }
